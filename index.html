@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PriceHive: discover electronics, compare products, find hidden value gems, and examine price history.">
+    <title>PriceHive – Electronics Price Intelligence</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link" id="skip-to-content">Skip to main content</a>
+
+    <div class="app-shell" id="app-shell">
+
+      <!-- ============================================================
+           1. SIDEBAR NAVIGATION
+           ============================================================ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <a href="#view-dashboard" class="brand-link" id="brand-home">
+            <img src="assets/images/pricehive-logo.svg" alt="PriceHive logo" class="brand-logo" width="32" height="32">
+            <span class="brand-name">PriceHive</span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#view-dashboard" class="nav-link is-active" id="nav-dashboard" data-view="dashboard" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">&#9632;</span>
+                <span class="nav-label">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#view-discover" class="nav-link" id="nav-discover" data-view="discover">
+                <span class="nav-icon" aria-hidden="true">&#9675;</span>
+                <span class="nav-label">Discover Products</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#view-compare" class="nav-link" id="nav-compare" data-view="compare">
+                <span class="nav-icon" aria-hidden="true">&#8644;</span>
+                <span class="nav-label">Compare</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#view-hidden-gems" class="nav-link" id="nav-hidden-gems" data-view="hidden-gems">
+                <span class="nav-icon" aria-hidden="true">&#9670;</span>
+                <span class="nav-label">Hidden Gems</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#view-price-history" class="nav-link" id="nav-price-history" data-view="price-history">
+                <span class="nav-icon" aria-hidden="true">&#8599;</span>
+                <span class="nav-label">Price History</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#view-saved" class="nav-link" id="nav-saved" data-view="saved">
+                <span class="nav-icon" aria-hidden="true">&#9733;</span>
+                <span class="nav-label">Saved Products</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#view-settings" class="nav-link" id="nav-settings" data-view="settings">
+                <span class="nav-icon" aria-hidden="true">&#9881;</span>
+                <span class="nav-label">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="main-column">
+
+        <!-- ============================================================
+             2. TOP NAVIGATION
+             ============================================================ -->
+        <header class="topbar" id="topbar">
+          <form class="global-search" id="global-search-form" role="search">
+            <label for="global-search-input" class="visually-hidden">Search products, brands, and categories</label>
+            <input type="search" id="global-search-input" name="q" class="global-search-input"
+                   placeholder="Search products, brands, categories…" autocomplete="off">
+            <button type="submit" id="global-search-submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="topbar-actions">
+            <button type="button" id="notifications-button" class="icon-button"
+                    aria-label="Notifications, 3 unread" aria-haspopup="true" aria-expanded="false">
+              <span aria-hidden="true">&#128276;</span>
+              <span class="notification-badge" id="notification-count" aria-hidden="true">3</span>
+            </button>
+
+            <button type="button" id="user-profile-button" class="profile-button" aria-haspopup="true" aria-expanded="false">
+              <img src="assets/images/avatar-placeholder.svg" alt="User avatar placeholder" class="avatar" width="36" height="36">
+              <span class="profile-name" id="profile-name">Guest User</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="content" id="main-content" tabindex="-1">
+
+          <!-- ==========================================================
+               3. DASHBOARD OVERVIEW
+               ========================================================== -->
+          <section class="view dashboard-view" id="view-dashboard" data-view="dashboard" aria-labelledby="dashboard-heading">
+            <header class="view-header">
+              <h1 id="dashboard-heading">Welcome back, Guest</h1>
+              <p class="view-subtitle">Here is what is moving in electronics prices today.</p>
+            </header>
+
+            <section class="panel market-overview" id="market-overview" aria-labelledby="market-overview-heading">
+              <h2 id="market-overview-heading">Market Overview</h2>
+              <dl class="market-metrics" id="market-metrics">
+                <div class="metric">
+                  <dt>Average price index</dt>
+                  <dd id="metric-price-index">100.0</dd>
+                </div>
+                <div class="metric">
+                  <dt>Price drops today</dt>
+                  <dd id="metric-price-drops">42</dd>
+                </div>
+                <div class="metric">
+                  <dt>Price increases today</dt>
+                  <dd id="metric-price-increases">17</dd>
+                </div>
+                <div class="metric">
+                  <dt>Biggest mover</dt>
+                  <dd id="metric-biggest-mover">Sample Brand A Smart Watch</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="panel product-statistics" id="product-statistics" aria-labelledby="product-statistics-heading">
+              <h2 id="product-statistics-heading">Product Statistics</h2>
+              <ul class="stat-cards" id="stat-cards">
+                <li class="stat-card" id="stat-tracked-products">
+                  <span class="stat-label">Tracked products</span>
+                  <span class="stat-value">12,480</span>
+                </li>
+                <li class="stat-card" id="stat-categories">
+                  <span class="stat-label">Categories</span>
+                  <span class="stat-value">24</span>
+                </li>
+                <li class="stat-card" id="stat-brands">
+                  <span class="stat-label">Brands</span>
+                  <span class="stat-value">186</span>
+                </li>
+                <li class="stat-card" id="stat-hidden-gems">
+                  <span class="stat-label">Hidden Gems found</span>
+                  <span class="stat-value">318</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="panel featured-products" id="featured-products" aria-labelledby="featured-products-heading">
+              <h2 id="featured-products-heading">Featured Products</h2>
+              <ul class="product-grid" id="featured-product-grid">
+                <li class="product-card" data-product-id="sample-001">
+                  <img src="assets/products/no-image.svg" alt="Sample wireless earbuds in a charging case" class="product-image" width="160" height="160">
+                  <h3 class="product-name">AuraSound X2 Wireless Earbuds</h3>
+                  <p class="product-brand">Brand: Nordwave</p>
+                  <p class="product-price">&#8377;3,499</p>
+                  <button type="button" class="btn btn-secondary product-view-button" data-product-id="sample-001">View details</button>
+                </li>
+                <li class="product-card" data-product-id="sample-002">
+                  <img src="assets/products/no-image.svg" alt="Sample 27-inch 1440p gaming monitor" class="product-image" width="160" height="160">
+                  <h3 class="product-name">VistaPro 27 QHD Monitor</h3>
+                  <p class="product-brand">Brand: Lumicore</p>
+                  <p class="product-price">&#8377;14,999</p>
+                  <button type="button" class="btn btn-secondary product-view-button" data-product-id="sample-002">View details</button>
+                </li>
+                <li class="product-card" data-product-id="sample-003">
+                  <img src="assets/products/no-image.svg" alt="Sample compact portable power bank" class="product-image" width="160" height="160">
+                  <h3 class="product-name">VoltRoam 20000 mAh Power Bank</h3>
+                  <p class="product-brand">Brand: Ampline</p>
+                  <p class="product-price">&#8377;2,199</p>
+                  <button type="button" class="btn btn-secondary product-view-button" data-product-id="sample-003">View details</button>
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <!-- ==========================================================
+               4. PRODUCT DISCOVERY
+               ========================================================== -->
+          <section class="view discover-view" id="view-discover" data-view="discover" aria-labelledby="discover-heading" hidden>
+            <header class="view-header">
+              <h1 id="discover-heading">Discover Products</h1>
+            </header>
+
+            <div class="discover-layout">
+              <aside class="filters-panel" id="filters-panel" aria-labelledby="filters-heading">
+                <h2 id="filters-heading">Filters</h2>
+
+                <form class="product-search-form" id="product-search-form" role="search">
+                  <label for="product-search-input" class="field-label">Product search</label>
+                  <input type="search" id="product-search-input" name="product-query" class="field-input"
+                         placeholder="e.g. noise cancelling earbuds" autocomplete="off">
+                  <button type="submit" id="product-search-submit" class="btn btn-primary">Apply</button>
+                </form>
+
+                <fieldset class="filter-group" id="category-filters">
+                  <legend>Category</legend>
+                  <ul class="filter-options">
+                    <li><label><input type="checkbox" id="filter-category-audio" name="category" value="audio"> Audio</label></li>
+                    <li><label><input type="checkbox" id="filter-category-monitors" name="category" value="monitors"> Monitors</label></li>
+                    <li><label><input type="checkbox" id="filter-category-power" name="category" value="power"> Power and chargers</label></li>
+                    <li><label><input type="checkbox" id="filter-category-wearables" name="category" value="wearables"> Wearables</label></li>
+                    <li><label><input type="checkbox" id="filter-category-storage" name="category" value="storage"> Storage</label></li>
+                  </ul>
+                </fieldset>
+
+                <fieldset class="filter-group" id="brand-filters">
+                  <legend>Brand</legend>
+                  <ul class="filter-options">
+                    <li><label><input type="checkbox" id="filter-brand-nordwave" name="brand" value="nordwave"> Nordwave</label></li>
+                    <li><label><input type="checkbox" id="filter-brand-lumicore" name="brand" value="lumicore"> Lumicore</label></li>
+                    <li><label><input type="checkbox" id="filter-brand-ampline" name="brand" value="ampline"> Ampline</label></li>
+                    <li><label><input type="checkbox" id="filter-brand-sample-a" name="brand" value="sample-brand-a"> Sample Brand A</label></li>
+                  </ul>
+                </fieldset>
+              </aside>
+
+              <div class="results-column">
+                <div class="results-toolbar">
+                  <p class="results-count" id="results-count" aria-live="polite">Showing 3 products</p>
+                  <div class="sort-control">
+                    <label for="sort-select" class="field-label">Sort by</label>
+                    <select id="sort-select" name="sort" class="field-input">
+                      <option value="relevance">Relevance</option>
+                      <option value="price-asc">Price: low to high</option>
+                      <option value="price-desc">Price: high to low</option>
+                      <option value="value-score">Value score</option>
+                    </select>
+                  </div>
+                </div>
+
+                <section class="product-listing-container" id="product-listing-container" aria-label="Product results">
+                  <ul class="product-grid" id="product-results">
+                    <li class="product-card" data-product-id="sample-001">
+                      <img src="assets/products/no-image.svg" alt="Sample wireless earbuds in a charging case" class="product-image" width="160" height="160">
+                      <h3 class="product-name">AuraSound X2 Wireless Earbuds</h3>
+                      <p class="product-brand">Brand: Nordwave</p>
+                      <p class="product-price">&#8377;3,499</p>
+                      <button type="button" class="btn btn-secondary product-view-button" data-product-id="sample-001">View details</button>
+                      <button type="button" class="btn btn-ghost product-compare-button" data-product-id="sample-001">Add to compare</button>
+                      <button type="button" class="btn btn-ghost product-save-button" data-product-id="sample-001">Save</button>
+                    </li>
+                    <li class="product-card" data-product-id="sample-002">
+                      <img src="assets/products/no-image.svg" alt="Sample 27-inch 1440p gaming monitor" class="product-image" width="160" height="160">
+                      <h3 class="product-name">VistaPro 27 QHD Monitor</h3>
+                      <p class="product-brand">Brand: Lumicore</p>
+                      <p class="product-price">&#8377;14,999</p>
+                      <button type="button" class="btn btn-secondary product-view-button" data-product-id="sample-002">View details</button>
+                      <button type="button" class="btn btn-ghost product-compare-button" data-product-id="sample-002">Add to compare</button>
+                      <button type="button" class="btn btn-ghost product-save-button" data-product-id="sample-002">Save</button>
+                    </li>
+                    <li class="product-card" data-product-id="sample-003">
+                      <img src="assets/products/no-image.svg" alt="Sample compact portable power bank" class="product-image" width="160" height="160">
+                      <h3 class="product-name">VoltRoam 20000 mAh Power Bank</h3>
+                      <p class="product-brand">Brand: Ampline</p>
+                      <p class="product-price">&#8377;2,199</p>
+                      <button type="button" class="btn btn-secondary product-view-button" data-product-id="sample-003">View details</button>
+                      <button type="button" class="btn btn-ghost product-compare-button" data-product-id="sample-003">Add to compare</button>
+                      <button type="button" class="btn btn-ghost product-save-button" data-product-id="sample-003">Save</button>
+                    </li>
+                  </ul>
+
+                  <div class="empty-state" id="discover-empty-state" hidden>
+                    <p>No products match the current search and filters.</p>
+                    <button type="button" class="btn btn-secondary" id="clear-filters-button">Clear all filters</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==========================================================
+               5. PRODUCT COMPARISON
+               ========================================================== -->
+          <section class="view compare-view" id="view-compare" data-view="compare" aria-labelledby="compare-heading" hidden>
+            <header class="view-header">
+              <h1 id="compare-heading">Compare Products</h1>
+              <p class="view-subtitle">Add up to three products to compare specifications and prices side by side.</p>
+            </header>
+
+            <section class="comparison-workspace" id="comparison-workspace" aria-label="Comparison workspace">
+              <article class="comparison-slot is-filled" id="comparison-slot-1" data-slot="1">
+                <header class="slot-header">
+                  <h2 class="slot-title">Product 1</h2>
+                  <button type="button" class="btn btn-ghost slot-remove-button" id="comparison-remove-1" data-slot="1">Remove</button>
+                </header>
+                <img   src="assets/products/boat-airdopes.webp" alt="Sample wireless earbuds in a charging case" class="product-image" width="160" height="160">
+                <h3 class="product-name">AuraSound X2 Wireless Earbuds</h3>
+                <dl class="spec-list">
+                  <div class="spec-row"><dt>Price</dt><dd>&#8377;3,499</dd></div>
+                  <div class="spec-row"><dt>Battery life</dt><dd>Sample value: 8 hours</dd></div>
+                  <div class="spec-row"><dt>Noise cancelling</dt><dd>Sample value: Yes</dd></div>
+                </dl>
+              </article>
+
+              <article class="comparison-slot is-empty" id="comparison-slot-2" data-slot="2">
+                <header class="slot-header">
+                  <h2 class="slot-title">Product 2</h2>
+                  <button type="button" class="btn btn-ghost slot-remove-button" id="comparison-remove-2" data-slot="2" hidden>Remove</button>
+                </header>
+                <div class="slot-empty-content">
+                  <p>No product selected.</p>
+                  <button type="button" class="btn btn-secondary slot-add-button" id="comparison-add-2" data-slot="2">Choose product</button>
+                </div>
+              </article>
+
+              <article class="comparison-slot is-empty" id="comparison-slot-3" data-slot="3">
+                <header class="slot-header">
+                  <h2 class="slot-title">Product 3</h2>
+                  <button type="button" class="btn btn-ghost slot-remove-button" id="comparison-remove-3" data-slot="3" hidden>Remove</button>
+                </header>
+                <div class="slot-empty-content">
+                  <p>No product selected.</p>
+                  <button type="button" class="btn btn-secondary slot-add-button" id="comparison-add-3" data-slot="3">Choose product</button>
+                </div>
+              </article>
+            </section>
+
+            <section class="panel comparison-table-container" id="comparison-table-container" aria-labelledby="comparison-table-heading">
+              <h2 id="comparison-table-heading">Side-by-side specifications</h2>
+              <div class="comparison-table-placeholder" id="comparison-table-placeholder">
+                <p>Comparison table will appear here once at least two products are selected.</p>
+              </div>
+            </section>
+          </section>
+
+          <!-- ==========================================================
+               6. HIDDEN GEMS
+               ========================================================== -->
+          <section class="view hidden-gems-view" id="view-hidden-gems" data-view="hidden-gems" aria-labelledby="hidden-gems-heading" hidden>
+            <header class="view-header">
+              <h1 id="hidden-gems-heading">Hidden Gems</h1>
+              <p class="view-subtitle">Lesser-known products that deliver strong value for money.</p>
+            </header>
+
+            <ul class="gem-list" id="hidden-gems-list">
+              <li class="gem-card" id="gem-card-1" data-product-id="sample-101">
+                <img src="assets/products/no-image.svg" alt="Sample budget mechanical keyboard" class="product-image" width="160" height="160">
+                <div class="gem-body">
+                  <h2 class="product-name">KeyForge K75 Mechanical Keyboard</h2>
+                  <p class="product-brand">Brand: Sample Brand B</p>
+
+                  <section class="gem-reason" aria-label="Reason for recommendation">
+                    <h3>Why it is recommended</h3>
+                    <p>Sample reason: performance comparable to premium boards at a much lower price, with few reviews so far.</p>
+                  </section>
+
+                  <section class="value-comparison" aria-label="Value comparison">
+                    <h3>Value comparison</h3>
+                    <dl class="spec-list">
+                      <div class="spec-row"><dt>Current price</dt><dd>&#8377;4,299</dd></div>
+                      <div class="spec-row"><dt>Typical market price</dt><dd>&#8377;7,999</dd></div>
+                      <div class="spec-row"><dt>PriceHive value score</dt><dd>Sample value: 9.1 / 10</dd></div>
+                    </dl>
+                  </section>
+
+                  <button type="button" class="btn btn-secondary gem-view-button" data-product-id="sample-101">View details</button>
+                  <button type="button" class="btn btn-ghost gem-compare-button" data-product-id="sample-101">Add to compare</button>
+                </div>
+              </li>
+
+              <li class="gem-card" id="gem-card-2" data-product-id="sample-102">
+                <img src="assets/products/no-image.svg" alt="Sample compact bluetooth speaker" class="product-image" width="160" height="160">
+                <div class="gem-body">
+                  <h2 class="product-name">Pulsecast Mini Bluetooth Speaker</h2>
+                  <p class="product-brand">Brand: Sample Brand C</p>
+
+                  <section class="gem-reason" aria-label="Reason for recommendation">
+                    <h3>Why it is recommended</h3>
+                    <p>Sample reason: strong bass output for its size, and the price has stayed low for several months.</p>
+                  </section>
+
+                  <section class="value-comparison" aria-label="Value comparison">
+                    <h3>Value comparison</h3>
+                    <dl class="spec-list">
+                      <div class="spec-row"><dt>Current price</dt><dd>&#8377;1,899</dd></div>
+                      <div class="spec-row"><dt>Typical market price</dt><dd>&#8377;2,999</dd></div>
+                      <div class="spec-row"><dt>PriceHive value score</dt><dd>Sample value: 8.6 / 10</dd></div>
+                    </dl>
+                  </section>
+
+                  <button type="button" class="btn btn-secondary gem-view-button" data-product-id="sample-102">View details</button>
+                  <button type="button" class="btn btn-ghost gem-compare-button" data-product-id="sample-102">Add to compare</button>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- ==========================================================
+               7. PRICE HISTORY
+               ========================================================== -->
+          <section class="view price-history-view" id="view-price-history" data-view="price-history" aria-labelledby="price-history-heading" hidden>
+            <header class="view-header">
+              <h1 id="price-history-heading">Price History</h1>
+            </header>
+
+            <div class="price-history-controls">
+              <label for="price-history-product-select" class="field-label">Select product</label>
+              <select id="price-history-product-select" name="product" class="field-input">
+                <option value="sample-001">AuraSound X2 Wireless Earbuds</option>
+                <option value="sample-002">VistaPro 27 QHD Monitor</option>
+                <option value="sample-003">VoltRoam 20000 mAh Power Bank</option>
+              </select>
+            </div>
+
+            <section class="panel current-price-display" id="current-price-display" aria-labelledby="current-price-heading">
+              <h2 id="current-price-heading">Current Price</h2>
+              <p class="current-price-value" id="current-price-value">&#8377;3,499</p>
+              <p class="price-change" id="price-change">Sample change: down 6% over 30 days</p>
+              <p class="price-updated" id="price-last-updated">Last updated: sample timestamp</p>
+            </section>
+
+            <section class="panel chart-section" id="price-chart-section" aria-labelledby="price-chart-heading">
+              <h2 id="price-chart-heading">Price Trend</h2>
+              <div class="range-selector" role="group" aria-label="Chart time range">
+                <button type="button" class="btn btn-ghost range-button" id="range-7d" data-range="7d">7 days</button>
+                <button type="button" class="btn btn-ghost range-button" id="range-30d" data-range="30d">30 days</button>
+                <button type="button" class="btn btn-ghost range-button" id="range-90d" data-range="90d">90 days</button>
+                <button type="button" class="btn btn-ghost range-button" id="range-1y" data-range="1y">1 year</button>
+              </div>
+              <div class="chart-container" id="price-chart-container" role="img"
+                   aria-label="Price history chart placeholder for the selected product">
+                <p class="chart-placeholder-text">Chart will render here.</p>
+              </div>
+            </section>
+          </section>
+
+          <!-- ==========================================================
+               8. SAVED PRODUCTS
+               ========================================================== -->
+          <section class="view saved-view" id="view-saved" data-view="saved" aria-labelledby="saved-heading" hidden>
+            <header class="view-header">
+              <h1 id="saved-heading">Saved Products</h1>
+            </header>
+
+            <section class="product-listing-container" id="saved-products-container" aria-label="Saved products">
+              <ul class="product-grid" id="saved-products-list">
+                <li class="product-card" data-product-id="sample-001">
+                  <img src="assets/products/no-image.svg" alt="Sample wireless earbuds in a charging case" class="product-image" width="160" height="160">
+                  <h3 class="product-name">AuraSound X2 Wireless Earbuds</h3>
+                  <p class="product-price">&#8377;3,499</p>
+                  <button type="button" class="btn btn-secondary product-view-button" data-product-id="sample-001">View details</button>
+                  <button type="button" class="btn btn-ghost product-remove-button" data-product-id="sample-001">Remove</button>
+                </li>
+              </ul>
+
+              <div class="empty-state" id="saved-empty-state" hidden>
+                <p>You have not saved any products yet.</p>
+              </div>
+            </section>
+          </section>
+
+          <!-- ==========================================================
+               SETTINGS (placeholder, linked from sidebar)
+               ========================================================== -->
+          <section class="view settings-view" id="view-settings" data-view="settings" aria-labelledby="settings-heading" hidden>
+            <header class="view-header">
+              <h1 id="settings-heading">Settings</h1>
+            </header>
+            <section class="panel" id="settings-panel" aria-label="Settings placeholder">
+              <p>Account and preference settings will appear here.</p>
+            </section>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

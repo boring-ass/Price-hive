@@ -1,0 +1,4374 @@
+/* ==========================================================================
+   PriceHive — styles.css
+   Electronics price intelligence platform.
+
+   Table of contents
+   1.  Fonts
+   2.  Design tokens
+   3.  Reset and base styles
+   4.  Typography
+   5.  Application layout
+   6.  Sidebar navigation
+   7.  Top bar
+   8.  Dashboard overview
+   9.  Search and filters (Discover)
+   10. Product cards and grids
+   11. Price information
+   12. Price history chart
+   13. Product comparison
+   14. Hidden gems
+   15. Saved products / empty states
+   16. Buttons and form controls
+   17. Status region and utility classes
+   18. Responsive breakpoints
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fonts
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   2. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --color-bg: #F6F6F2;
+  --color-bg-secondary: #F0F1EC;
+  --color-card: #FFFFFF;
+  --color-sidebar: #FFFFFF;
+
+  /* Text — darkened slightly from the original brief so body and label sizes
+     clear WCAG AA (4.5:1) against --color-bg and --color-card. */
+  --color-text: #202521;
+  --color-text-secondary: #5A625B;
+  --color-text-muted: #6E756D;
+
+  /* Borders */
+  --color-border: #E5E8E1;
+  --color-border-strong: #D3D7CD;
+
+  /* Accents */
+  --color-accent-red: #B7473F;
+  --color-accent-red-dark: #9A3930;
+  --color-accent-green: #347655;
+  --color-accent-green-dark: #2A6145;
+
+  --color-soft-red: #E9DCD8;
+  --color-soft-green: #E2EBE3;
+
+  /* Charcoal, for primary actions and the strongest text */
+  --color-charcoal: #202521;
+  --color-charcoal-dark: #12140F;
+
+  /* Fonts */
+  --font-heading: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type scale */
+  --text-page-title: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --text-section: 1.25rem;
+  --text-product-name: 1rem;
+  --text-price: 1.5rem;
+  --text-body: 0.9375rem;
+  --text-support: 0.8125rem;
+  --text-label: 0.6875rem;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii — small and consistent, never pill-shaped */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows — one subtle elevation, used sparingly */
+  --shadow-sm: 0 1px 2px rgba(32, 37, 33, 0.06);
+  --shadow-md: 0 4px 16px rgba(32, 37, 33, 0.08);
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --content-max-width: 1440px;
+  --topbar-height: 72px;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Reserved: this build targets the light, editorial palette the brief
+     specifies. Intentionally no dark-mode override, to avoid shipping an
+     unreviewed second theme. */
+}
+
+/* --------------------------------------------------------------------------
+   3. Reset and base styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-page-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--text-product-name);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0;
+}
+
+.view-subtitle {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  max-width: 62ch;
+}
+
+/* Numerals that represent money, percentages or counts line up column to
+   column instead of jittering with proportional widths. */
+.product-price,
+.current-price-value,
+.stat-value,
+#metric-price-index,
+#metric-price-drops,
+#metric-price-increases,
+.spec-row dd,
+.price-change {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  z-index: 100;
+  background: var(--color-charcoal);
+  color: #fff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Application layout
+   -------------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+.main-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  padding: var(--space-6) var(--space-7);
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.view-header {
+  margin-bottom: var(--space-6);
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+}
+
+.panel > h2 {
+  margin-bottom: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   6. Sidebar navigation
+   -------------------------------------------------------------------------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand-logo {
+  flex: none;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  overflow-y: auto;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.nav-link.is-active {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  border-left-color: var(--color-accent-red);
+  font-weight: 600;
+}
+
+.nav-icon {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.nav-link.is-active .nav-icon,
+.nav-link:hover .nav-icon {
+  color: inherit;
+}
+
+.nav-label {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   7. Top bar
+   -------------------------------------------------------------------------- */
+.topbar {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: 0 var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  max-width: 480px;
+}
+
+.global-search-input {
+  flex: 1;
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  font-size: var(--text-body);
+}
+
+.global-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.global-search-input:focus-visible {
+  border-color: var(--color-charcoal);
+  box-shadow: 0 0 0 3px rgba(32, 37, 33, 0.08);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+}
+
+.icon-button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.icon-button:hover {
+  background: var(--color-bg-secondary);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--color-accent-red);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.profile-button:hover {
+  background: var(--color-bg-secondary);
+}
+
+.avatar {
+  border-radius: 50%;
+  flex: none;
+}
+
+.profile-name {
+  font-size: var(--text-support);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   8. Dashboard overview
+   -------------------------------------------------------------------------- */
+.market-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-right: var(--space-4);
+  border-right: 1px solid var(--color-border);
+}
+
+.metric:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.metric dt {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+.metric dd {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+#metric-price-drops {
+  color: var(--color-accent-green);
+}
+
+#metric-price-increases {
+  color: var(--color-accent-red);
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.stat-label {
+  font-size: var(--text-support);
+  color: var(--color-text-secondary);
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   9. Search and filters (Discover)
+   -------------------------------------------------------------------------- */
+.discover-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.filters-panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--space-5));
+}
+
+.filters-panel > h2 {
+  margin: 0;
+}
+
+.product-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-size: var(--text-support);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.field-input {
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  font-size: var(--text-body);
+}
+
+.field-input:focus-visible {
+  border-color: var(--color-charcoal);
+  box-shadow: 0 0 0 3px rgba(32, 37, 33, 0.08);
+}
+
+.product-search-form .btn {
+  margin-top: var(--space-1);
+}
+
+.filter-group {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.filter-group:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.filter-group legend {
+  font-size: var(--text-support);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.filter-options input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent-red);
+  flex: none;
+}
+
+.filter-options label:has(input:checked) {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.results-column {
+  min-width: 0;
+}
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.results-count {
+  color: var(--color-text-secondary);
+  font-size: var(--text-support);
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort-control .field-label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sort-control .field-input {
+  height: 36px;
+  min-width: 170px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Product cards and grids
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-5);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.product-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.product-name {
+  font-size: var(--text-product-name);
+  margin-bottom: var(--space-1);
+}
+
+.product-brand {
+  font-size: var(--text-support);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.product-price {
+  font-family: var(--font-heading);
+  font-size: var(--text-price);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.product-card .btn {
+  margin-top: var(--space-2);
+}
+
+.product-card .btn:first-of-type {
+  margin-top: 0;
+}
+
+.product-card .product-save-button[aria-pressed="true"] {
+  color: var(--color-accent-green-dark);
+  border-color: var(--color-accent-green);
+  background: var(--color-soft-green);
+}
+
+.product-card .product-compare-button[aria-label$="is in comparison"] {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. Price information
+   -------------------------------------------------------------------------- */
+.current-price-display {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.current-price-value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.price-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-support);
+  font-weight: 600;
+  background: var(--color-soft-green);
+  color: var(--color-accent-green-dark);
+}
+
+.price-change::before {
+  content: "▾";
+}
+
+.price-change.is-attention {
+  background: var(--color-soft-red);
+  color: var(--color-accent-red-dark);
+}
+
+.price-change.is-attention::before {
+  content: "▴";
+}
+
+.price-updated {
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-body);
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row dt {
+  color: var(--color-text-secondary);
+}
+
+.spec-row dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   12. Price history chart
+   -------------------------------------------------------------------------- */
+.price-history-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 420px;
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.range-selector {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  width: fit-content;
+}
+
+.range-button {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-support);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.range-button:hover {
+  color: var(--color-text);
+}
+
+.range-button[aria-pressed="true"] {
+  background: var(--color-card);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-container {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* The chart's lines and gridlines are drawn with inline fill/stroke
+   attributes in app.js; these rules (higher specificity than a plain
+   presentation attribute) retint them to the token palette without
+   touching the chart's JavaScript or its data-driven colour coding
+   (the final point marker keeps its own red/green/neutral fill). */
+.price-chart-svg line {
+  stroke: var(--color-border);
+}
+
+.price-chart-svg text {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.price-chart-svg polyline {
+  stroke: var(--color-charcoal);
+}
+
+.chart-placeholder-text {
+  color: var(--color-text-muted);
+  font-size: var(--text-support);
+}
+
+/* --------------------------------------------------------------------------
+   13. Product comparison
+   -------------------------------------------------------------------------- */
+.comparison-workspace {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.comparison-slot {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  min-height: 280px;
+}
+
+.comparison-slot.is-filled {
+  border-color: var(--color-border-strong);
+}
+
+.slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.slot-title {
+  font-size: var(--text-support);
+  font-weight: 700;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.comparison-slot .product-image {
+  margin-bottom: var(--space-3);
+}
+
+.comparison-slot .product-name {
+  margin-bottom: var(--space-3);
+}
+
+.slot-empty-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.comparison-table-container {
+  overflow: hidden;
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+}
+
+.comparison-table-placeholder p {
+  color: var(--color-text-muted);
+}
+
+#comparison-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body);
+}
+
+#comparison-table-container th,
+#comparison-table-container td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+#comparison-table-container thead th {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+#comparison-table-container tbody th {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: normal;
+}
+
+#comparison-table-container td.is-positive {
+  background: var(--color-soft-green);
+  color: var(--color-accent-green-dark);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   14. Hidden gems
+   -------------------------------------------------------------------------- */
+.gem-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: var(--space-5);
+}
+
+.gem-card {
+  display: flex;
+  gap: var(--space-5);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.gem-card .product-image {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  aspect-ratio: auto;
+  margin-bottom: 0;
+}
+
+.gem-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gem-reason h3,
+.value-comparison h3 {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.gem-reason p {
+  font-size: var(--text-support);
+  color: var(--color-text-secondary);
+}
+
+.value-comparison .spec-list {
+  margin-top: var(--space-1);
+}
+
+.gem-body .btn {
+  width: fit-content;
+}
+
+/* --------------------------------------------------------------------------
+   15. Saved products / empty states
+   -------------------------------------------------------------------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   16. Buttons and form controls
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--text-support);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-charcoal);
+  color: #fff;
+  border-color: var(--color-charcoal);
+}
+
+.btn-primary:hover {
+  background: var(--color-charcoal-dark);
+  border-color: var(--color-charcoal-dark);
+}
+
+.btn-secondary {
+  background: var(--color-card);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-secondary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  height: 36px;
+  padding: 0 var(--space-3);
+}
+
+.btn-ghost:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  transform: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+input:disabled,
+select:disabled {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   17. Status region and utility classes
+   -------------------------------------------------------------------------- */
+.app-status {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-charcoal);
+  color: #fff;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-support);
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+  max-width: 90vw;
+}
+
+.app-status:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   18. Responsive breakpoints
+   -------------------------------------------------------------------------- */
+
+/* ~1440px and above: the default rules already target this width via
+   --content-max-width, so no override is needed here. */
+
+/* Tablet, ~1024px */
+@media (max-width: 1024px) {
+  .content {
+    padding: var(--space-5);
+  }
+
+  .market-metrics,
+  .stat-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric {
+    border-right: none;
+    padding-right: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .metric:nth-child(2n) {
+    border-right: none;
+  }
+
+  .discover-layout {
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-4);
+  }
+
+  .comparison-workspace {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gem-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small tablet / large phone, ~768px */
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    width: 100%;
+    flex: 0 0 auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .app-shell {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .sidebar-nav {
+    overflow-x: auto;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: var(--space-2);
+  }
+
+  .nav-link {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .nav-link.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--color-accent-red);
+  }
+
+  .topbar {
+    padding: 0 var(--space-4);
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--topbar-height);
+    gap: var(--space-3);
+  }
+
+  .global-search {
+    max-width: none;
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .discover-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-panel {
+    position: static;
+  }
+
+  .market-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .comparison-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-table-wrap {
+    overflow-x: auto;
+  }
+
+  .gem-card {
+    flex-direction: column;
+  }
+
+  .gem-card .product-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Mobile, ~390px */
+@media (max-width: 480px) {
+  .content {
+    padding: var(--space-4);
+  }
+
+  .view-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .market-metrics,
+  .stat-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .metric {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-3);
+  }
+
+  .metric:last-child {
+    border-bottom: none;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .results-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sort-control {
+    width: 100%;
+  }
+
+  .sort-control .field-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .current-price-value {
+    font-size: 2rem;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: var(--space-2);
+  }
+}
+/* ==========================================================================
+   PriceHive — styles.css
+   Electronics price intelligence platform.
+
+   Table of contents
+   1.  Fonts
+   2.  Design tokens
+   3.  Reset and base styles
+   4.  Typography
+   5.  Application layout
+   6.  Sidebar navigation
+   7.  Top bar
+   8.  Dashboard overview
+   9.  Search and filters (Discover)
+   10. Product cards and grids
+   11. Price information
+   12. Price history chart
+   13. Product comparison
+   14. Hidden gems
+   15. Saved products / empty states
+   16. Buttons and form controls
+   17. Status region and utility classes
+   18. Responsive breakpoints
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fonts
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   2. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --color-bg: #F6F6F2;
+  --color-bg-secondary: #F0F1EC;
+  --color-card: #FFFFFF;
+  --color-sidebar: #FFFFFF;
+
+  /* Text — darkened slightly from the original brief so body and label sizes
+     clear WCAG AA (4.5:1) against --color-bg and --color-card. */
+  --color-text: #202521;
+  --color-text-secondary: #5A625B;
+  --color-text-muted: #6E756D;
+
+  /* Borders */
+  --color-border: #E5E8E1;
+  --color-border-strong: #D3D7CD;
+
+  /* Accents */
+  --color-accent-red: #B7473F;
+  --color-accent-red-dark: #9A3930;
+  --color-accent-green: #347655;
+  --color-accent-green-dark: #2A6145;
+
+  --color-soft-red: #E9DCD8;
+  --color-soft-green: #E2EBE3;
+
+  /* Charcoal, for primary actions and the strongest text */
+  --color-charcoal: #202521;
+  --color-charcoal-dark: #12140F;
+
+  /* Fonts */
+  --font-heading: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type scale */
+  --text-page-title: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --text-section: 1.25rem;
+  --text-product-name: 1rem;
+  --text-price: 1.5rem;
+  --text-body: 0.9375rem;
+  --text-support: 0.8125rem;
+  --text-label: 0.6875rem;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii — small and consistent, never pill-shaped */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows — one subtle elevation, used sparingly */
+  --shadow-sm: 0 1px 2px rgba(32, 37, 33, 0.06);
+  --shadow-md: 0 4px 16px rgba(32, 37, 33, 0.08);
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --content-max-width: 1440px;
+  --topbar-height: 72px;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Reserved: this build targets the light, editorial palette the brief
+     specifies. Intentionally no dark-mode override, to avoid shipping an
+     unreviewed second theme. */
+}
+
+/* --------------------------------------------------------------------------
+   3. Reset and base styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-page-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--text-product-name);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0;
+}
+
+.view-subtitle {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  max-width: 62ch;
+}
+
+/* Numerals that represent money, percentages or counts line up column to
+   column instead of jittering with proportional widths. */
+.product-price,
+.current-price-value,
+.stat-value,
+#metric-price-index,
+#metric-price-drops,
+#metric-price-increases,
+.spec-row dd,
+.price-change {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  z-index: 100;
+  background: var(--color-charcoal);
+  color: #fff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Application layout
+   -------------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+.main-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  padding: var(--space-6) var(--space-7);
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.view-header {
+  margin-bottom: var(--space-6);
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+}
+
+.panel > h2 {
+  margin-bottom: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   6. Sidebar navigation
+   -------------------------------------------------------------------------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand-logo {
+  flex: none;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  overflow-y: auto;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.nav-link.is-active {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  border-left-color: var(--color-accent-red);
+  font-weight: 600;
+}
+
+.nav-icon {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.nav-link.is-active .nav-icon,
+.nav-link:hover .nav-icon {
+  color: inherit;
+}
+
+.nav-label {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   7. Top bar
+   -------------------------------------------------------------------------- */
+.topbar {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: 0 var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  max-width: 480px;
+}
+
+.global-search-input {
+  flex: 1;
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  font-size: var(--text-body);
+}
+
+.global-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.global-search-input:focus-visible {
+  border-color: var(--color-charcoal);
+  box-shadow: 0 0 0 3px rgba(32, 37, 33, 0.08);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+}
+
+.icon-button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.icon-button:hover {
+  background: var(--color-bg-secondary);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--color-accent-red);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.profile-button:hover {
+  background: var(--color-bg-secondary);
+}
+
+.avatar {
+  border-radius: 50%;
+  flex: none;
+}
+
+.profile-name {
+  font-size: var(--text-support);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   8. Dashboard overview
+   -------------------------------------------------------------------------- */
+.market-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-right: var(--space-4);
+  border-right: 1px solid var(--color-border);
+}
+
+.metric:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.metric dt {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+.metric dd {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+#metric-price-drops {
+  color: var(--color-accent-green);
+}
+
+#metric-price-increases {
+  color: var(--color-accent-red);
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.stat-label {
+  font-size: var(--text-support);
+  color: var(--color-text-secondary);
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   9. Search and filters (Discover)
+   -------------------------------------------------------------------------- */
+.discover-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.filters-panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--space-5));
+}
+
+.filters-panel > h2 {
+  margin: 0;
+}
+
+.product-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-size: var(--text-support);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.field-input {
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  font-size: var(--text-body);
+}
+
+.field-input:focus-visible {
+  border-color: var(--color-charcoal);
+  box-shadow: 0 0 0 3px rgba(32, 37, 33, 0.08);
+}
+
+.product-search-form .btn {
+  margin-top: var(--space-1);
+}
+
+.filter-group {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.filter-group:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.filter-group legend {
+  font-size: var(--text-support);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.filter-options input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent-red);
+  flex: none;
+}
+
+.filter-options label:has(input:checked) {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.results-column {
+  min-width: 0;
+}
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.results-count {
+  color: var(--color-text-secondary);
+  font-size: var(--text-support);
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort-control .field-label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sort-control .field-input {
+  height: 36px;
+  min-width: 170px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Product cards and grids
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-5);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.product-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.product-name {
+  font-size: var(--text-product-name);
+  margin-bottom: var(--space-1);
+}
+
+.product-brand {
+  font-size: var(--text-support);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.product-price {
+  font-family: var(--font-heading);
+  font-size: var(--text-price);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.product-card .btn {
+  margin-top: var(--space-2);
+}
+
+.product-card .btn:first-of-type {
+  margin-top: 0;
+}
+
+.product-card .product-save-button[aria-pressed="true"] {
+  color: var(--color-accent-green-dark);
+  border-color: var(--color-accent-green);
+  background: var(--color-soft-green);
+}
+
+.product-card .product-compare-button[aria-label$="is in comparison"] {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. Price information
+   -------------------------------------------------------------------------- */
+.current-price-display {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.current-price-value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.price-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-support);
+  font-weight: 600;
+  background: var(--color-soft-green);
+  color: var(--color-accent-green-dark);
+}
+
+.price-change::before {
+  content: "▾";
+}
+
+.price-change.is-attention {
+  background: var(--color-soft-red);
+  color: var(--color-accent-red-dark);
+}
+
+.price-change.is-attention::before {
+  content: "▴";
+}
+
+.price-updated {
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-body);
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row dt {
+  color: var(--color-text-secondary);
+}
+
+.spec-row dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   12. Price history chart
+   -------------------------------------------------------------------------- */
+.price-history-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 420px;
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.range-selector {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  width: fit-content;
+}
+
+.range-button {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-support);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.range-button:hover {
+  color: var(--color-text);
+}
+
+.range-button[aria-pressed="true"] {
+  background: var(--color-card);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-container {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* The chart's lines and gridlines are drawn with inline fill/stroke
+   attributes in app.js; these rules (higher specificity than a plain
+   presentation attribute) retint them to the token palette without
+   touching the chart's JavaScript or its data-driven colour coding
+   (the final point marker keeps its own red/green/neutral fill). */
+.price-chart-svg line {
+  stroke: var(--color-border);
+}
+
+.price-chart-svg text {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.price-chart-svg polyline {
+  stroke: var(--color-charcoal);
+}
+
+.chart-placeholder-text {
+  color: var(--color-text-muted);
+  font-size: var(--text-support);
+}
+
+/* --------------------------------------------------------------------------
+   13. Product comparison
+   -------------------------------------------------------------------------- */
+.comparison-workspace {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.comparison-slot {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  min-height: 280px;
+}
+
+.comparison-slot.is-filled {
+  border-color: var(--color-border-strong);
+}
+
+.slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.slot-title {
+  font-size: var(--text-support);
+  font-weight: 700;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.comparison-slot .product-image {
+  margin-bottom: var(--space-3);
+}
+
+.comparison-slot .product-name {
+  margin-bottom: var(--space-3);
+}
+
+.slot-empty-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.comparison-table-container {
+  overflow: hidden;
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+}
+
+.comparison-table-placeholder p {
+  color: var(--color-text-muted);
+}
+
+#comparison-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body);
+}
+
+#comparison-table-container th,
+#comparison-table-container td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+#comparison-table-container thead th {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+#comparison-table-container tbody th {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: normal;
+}
+
+#comparison-table-container td.is-positive {
+  background: var(--color-soft-green);
+  color: var(--color-accent-green-dark);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   14. Hidden gems
+   -------------------------------------------------------------------------- */
+.gem-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: var(--space-5);
+}
+
+.gem-card {
+  display: flex;
+  gap: var(--space-5);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.gem-card .product-image {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  aspect-ratio: auto;
+  margin-bottom: 0;
+}
+
+.gem-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gem-reason h3,
+.value-comparison h3 {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.gem-reason p {
+  font-size: var(--text-support);
+  color: var(--color-text-secondary);
+}
+
+.value-comparison .spec-list {
+  margin-top: var(--space-1);
+}
+
+.gem-body .btn {
+  width: fit-content;
+}
+
+/* --------------------------------------------------------------------------
+   15. Saved products / empty states
+   -------------------------------------------------------------------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   16. Buttons and form controls
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--text-support);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-charcoal);
+  color: #fff;
+  border-color: var(--color-charcoal);
+}
+
+.btn-primary:hover {
+  background: var(--color-charcoal-dark);
+  border-color: var(--color-charcoal-dark);
+}
+
+.btn-secondary {
+  background: var(--color-card);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-secondary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  height: 36px;
+  padding: 0 var(--space-3);
+}
+
+.btn-ghost:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  transform: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+input:disabled,
+select:disabled {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   17. Status region and utility classes
+   -------------------------------------------------------------------------- */
+.app-status {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-charcoal);
+  color: #fff;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-support);
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+  max-width: 90vw;
+}
+
+.app-status:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   18. Responsive breakpoints
+   -------------------------------------------------------------------------- */
+
+/* ~1440px and above: the default rules already target this width via
+   --content-max-width, so no override is needed here. */
+
+/* Tablet, ~1024px */
+@media (max-width: 1024px) {
+  .content {
+    padding: var(--space-5);
+  }
+
+  .market-metrics,
+  .stat-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric {
+    border-right: none;
+    padding-right: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .metric:nth-child(2n) {
+    border-right: none;
+  }
+
+  .discover-layout {
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-4);
+  }
+
+  .comparison-workspace {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gem-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small tablet / large phone, ~768px */
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    width: 100%;
+    flex: 0 0 auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .app-shell {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .sidebar-nav {
+    overflow-x: auto;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: var(--space-2);
+  }
+
+  .nav-link {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .nav-link.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--color-accent-red);
+  }
+
+  .topbar {
+    padding: 0 var(--space-4);
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--topbar-height);
+    gap: var(--space-3);
+  }
+
+  .global-search {
+    max-width: none;
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .discover-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-panel {
+    position: static;
+  }
+
+  .market-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .comparison-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-table-wrap {
+    overflow-x: auto;
+  }
+
+  .gem-card {
+    flex-direction: column;
+  }
+
+  .gem-card .product-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Mobile, ~390px */
+@media (max-width: 480px) {
+  .content {
+    padding: var(--space-4);
+  }
+
+  .view-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .market-metrics,
+  .stat-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .metric {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-3);
+  }
+
+  .metric:last-child {
+    border-bottom: none;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .results-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sort-control {
+    width: 100%;
+  }
+
+  .sort-control .field-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .current-price-value {
+    font-size: 2rem;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: var(--space-2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. State and dynamic-element fixes
+   -------------------------------------------------------------------------- */
+/* Component display values (.view, .btn) otherwise override the hidden
+   attribute, so !important is deliberate here. */
+[hidden] {
+  display: none !important;
+}
+
+/* Select injected into an empty comparison slot by app.js */
+.compare-picker {
+  width: 100%;
+  min-width: 0;
+}
+/* ==========================================================================
+   PriceHive — styles.css
+   Electronics price intelligence platform.
+
+   Table of contents
+   1.  Fonts
+   2.  Design tokens
+   3.  Reset and base styles
+   4.  Typography
+   5.  Application layout
+   6.  Sidebar navigation
+   7.  Top bar
+   8.  Dashboard overview
+   9.  Search and filters (Discover)
+   10. Product cards and grids
+   11. Price information
+   12. Price history chart
+   13. Product comparison
+   14. Hidden gems
+   15. Saved products / empty states
+   16. Buttons and form controls
+   17. Status region and utility classes
+   18. Responsive breakpoints
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fonts
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+/* --------------------------------------------------------------------------
+   2. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --color-bg: #F7F7F4;
+  --color-bg-secondary: #F1F1ED;
+  --color-card: #FFFFFF;
+  --color-sidebar: #FFFFFF;
+
+  /* Text — darkened slightly from the original brief so body and label sizes
+     clear WCAG AA (4.5:1) against --color-bg and --color-card. */
+  --color-text: #20201F;
+  --color-text-secondary: #5F5F5A;
+  --color-text-muted: #6E6E69;
+
+  /* Borders */
+  --color-border: #E5E5DF;
+  --color-border-strong: #D5D5CE;
+
+  /* Accents */
+  --color-accent-red: #B42332;
+  --color-accent-red-dark: #8F1928;
+  --color-accent-green: #23734B;
+  --color-accent-green-dark: #1B5C3B;
+
+  --color-soft-red: #F9EDEF;
+  --color-soft-green: #EAF4ED;
+
+  /* Charcoal, for primary actions and the strongest text */
+  --color-charcoal: #20201F;
+  --color-charcoal-dark: #12140F;
+
+  /* Fonts */
+  --font-heading: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type scale */
+  --text-page-title: 1.5rem;
+  --text-section: 1rem;
+  --text-product-name: 1rem;
+  --text-price: 1.5rem;
+  --text-body: 0.875rem;
+  --text-support: 0.8125rem;
+  --text-label: 0.6875rem;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii — small and consistent, never pill-shaped */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Shadows — one subtle elevation, used sparingly */
+  --shadow-sm: 0 1px 2px rgba(32, 37, 33, 0.06);
+  --shadow-md: 0 4px 16px rgba(32, 37, 33, 0.08);
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+
+  /* Layout */
+  --sidebar-width: 224px;
+  --content-max-width: 1440px;
+  --topbar-height: 60px;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Reserved: this build targets the light, editorial palette the brief
+     specifies. Intentionally no dark-mode override, to avoid shipping an
+     unreviewed second theme. */
+}
+
+/* --------------------------------------------------------------------------
+   3. Reset and base styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-page-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--text-product-name);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0;
+}
+
+.view-subtitle {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  max-width: 62ch;
+}
+
+/* Numerals that represent money, percentages or counts line up column to
+   column instead of jittering with proportional widths. */
+.product-price,
+.current-price-value,
+.stat-value,
+#metric-price-index,
+#metric-price-drops,
+#metric-price-increases,
+.spec-row dd,
+.price-change {
+  font-variant-numeric: tabular-nums;
+  padding: 2px var(--space-2);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  z-index: 100;
+  background: var(--color-charcoal);
+  color: #fff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Application layout
+   -------------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+.main-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  padding: var(--space-5) var(--space-6);
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.view-header {
+  margin-bottom: 0;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+}
+
+.panel > h2 {
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* --------------------------------------------------------------------------
+   6. Sidebar navigation
+   -------------------------------------------------------------------------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  padding: 0 var(--space-4);
+  min-height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand-logo {
+  flex: none;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  overflow-y: auto;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  min-height: 38px;
+}
+
+.nav-link:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.nav-link.is-active {
+  background: var(--color-soft-red);
+  color: var(--color-accent-red-dark);
+  border-left-color: var(--color-accent-red);
+  font-weight: 600;
+}
+
+.nav-icon {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.nav-link.is-active .nav-icon,
+.nav-link:hover .nav-icon {
+  color: inherit;
+}
+
+.nav-label {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   7. Top bar
+   -------------------------------------------------------------------------- */
+.topbar {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-card);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  max-width: 480px;
+}
+
+.global-search-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-size: var(--text-body);
+}
+
+.global-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.global-search-input:focus-visible {
+  border-color: var(--color-accent-red);
+  box-shadow: 0 0 0 3px var(--color-soft-red);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+}
+
+.icon-button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.icon-button:hover {
+  background: var(--color-bg-secondary);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--color-accent-red);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.profile-button:hover {
+  background: var(--color-bg-secondary);
+}
+
+.avatar {
+  border-radius: 50%;
+  flex: none;
+}
+
+.profile-name {
+  font-size: var(--text-support);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   8. Dashboard overview
+   -------------------------------------------------------------------------- */
+.market-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-right: var(--space-4);
+  border-right: 1px solid var(--color-border);
+}
+
+.metric:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.metric dt {
+  font-size: var(--text-support);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+.metric dd {
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+#metric-biggest-mover {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+
+#metric-price-drops {
+  color: var(--color-accent-green);
+}
+
+#metric-price-increases {
+  color: var(--color-accent-red);
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-card);
+  border-radius: 0;
+}
+
+.stat-label {
+  font-size: var(--text-support);
+  color: var(--color-text-secondary);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   9. Search and filters (Discover)
+   -------------------------------------------------------------------------- */
+.discover-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.filters-panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--space-5));
+}
+
+.filters-panel > h2 {
+  margin: 0;
+}
+
+.product-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-size: var(--text-support);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.field-input {
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  font-size: var(--text-body);
+}
+
+.field-input:focus-visible {
+  border-color: var(--color-accent-red);
+  box-shadow: 0 0 0 3px var(--color-soft-red);
+}
+
+.product-search-form .btn {
+  margin-top: var(--space-1);
+}
+
+.filter-group {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.filter-group:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.filter-group legend {
+  font-size: var(--text-support);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.filter-options input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent-red);
+  flex: none;
+}
+
+.filter-options label:has(input:checked) {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.results-column {
+  min-width: 0;
+}
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.results-count {
+  color: var(--color-text-secondary);
+  font-size: var(--text-support);
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort-control .field-label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sort-control .field-input {
+  height: 36px;
+  min-width: 170px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Product cards and grids
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-5);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.product-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.product-name {
+  font-size: var(--text-product-name);
+  margin-bottom: var(--space-1);
+}
+
+.product-brand {
+  font-size: var(--text-support);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.product-price {
+  font-family: var(--font-heading);
+  font-size: var(--text-price);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.product-card .btn {
+  margin-top: var(--space-2);
+}
+
+.product-card .btn:first-of-type {
+  margin-top: 0;
+}
+
+.product-card .product-save-button[aria-pressed="true"] {
+  color: var(--color-accent-green-dark);
+  border-color: var(--color-accent-green);
+  background: var(--color-soft-green);
+}
+
+.product-card .product-compare-button[aria-label$="is in comparison"] {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. Price information
+   -------------------------------------------------------------------------- */
+.current-price-display {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.current-price-value {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.price-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-support);
+  font-weight: 600;
+  background: var(--color-soft-green);
+  color: var(--color-accent-green-dark);
+}
+
+.price-change::before {
+  content: "▾";
+}
+
+.price-change.is-attention {
+  background: var(--color-soft-red);
+  color: var(--color-accent-red-dark);
+}
+
+.price-change.is-attention::before {
+  content: "▴";
+}
+
+.price-updated {
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-support);
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row dt {
+  color: var(--color-text-secondary);
+}
+
+.spec-row dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   12. Price history chart
+   -------------------------------------------------------------------------- */
+.price-history-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 420px;
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.range-selector {
+  display: inline-flex;
+  gap: 0;
+  padding: 2px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  width: fit-content;
+  border: 1px solid var(--color-border);
+}
+
+.range-button {
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-support);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.range-button:hover {
+  color: var(--color-text);
+}
+
+.range-button[aria-pressed="true"] {
+  background: var(--color-card);
+  color: var(--color-accent-red-dark);
+  border-color: var(--color-border-strong);
+  box-shadow: none;
+}
+
+.chart-container {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* The chart's lines and gridlines are drawn with inline fill/stroke
+   attributes in app.js; these rules (higher specificity than a plain
+   presentation attribute) retint them to the token palette without
+   touching the chart's JavaScript or its data-driven colour coding
+   (the final point marker keeps its own red/green/neutral fill). */
+.price-chart-svg line {
+  stroke: var(--color-border);
+}
+
+.price-chart-svg text {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.price-chart-svg polyline {
+  stroke: var(--color-accent-red);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-placeholder-text {
+  color: var(--color-text-muted);
+  font-size: var(--text-support);
+}
+
+/* --------------------------------------------------------------------------
+   13. Product comparison
+   -------------------------------------------------------------------------- */
+.comparison-workspace {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.comparison-slot {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  min-height: 240px;
+}
+
+.comparison-slot.is-filled {
+  border-color: var(--color-border-strong);
+}
+
+.slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.slot-title {
+  font-size: var(--text-support);
+  font-weight: 700;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.comparison-slot .product-image {
+  margin-bottom: var(--space-3);
+}
+
+.comparison-slot .product-name {
+  margin-bottom: var(--space-3);
+}
+
+.slot-empty-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.comparison-table-container {
+  overflow: hidden;
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+}
+
+.comparison-table-placeholder p {
+  color: var(--color-text-muted);
+}
+
+#comparison-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body);
+}
+
+#comparison-table-container th,
+#comparison-table-container td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+#comparison-table-container thead th {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border-strong);
+  background: var(--color-bg-secondary);
+  font-size: var(--text-support);
+}
+
+#comparison-table-container tbody th {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: normal;
+}
+
+#comparison-table-container tbody tr:hover {
+  background: var(--color-bg);
+}
+
+#comparison-table-container td.is-positive {
+  background: var(--color-soft-green);
+  color: var(--color-accent-green-dark);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   14. Hidden gems
+   -------------------------------------------------------------------------- */
+.gem-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: var(--space-5);
+}
+
+.gem-card {
+  display: flex;
+  gap: var(--space-5);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.gem-card .product-image {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  aspect-ratio: auto;
+  margin-bottom: 0;
+}
+
+.gem-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gem-reason h3,
+.value-comparison h3 {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.gem-reason p {
+  font-size: var(--text-support);
+  color: var(--color-text-secondary);
+}
+
+.value-comparison .spec-list {
+  margin-top: var(--space-1);
+}
+
+.gem-body .btn {
+  width: fit-content;
+}
+
+/* --------------------------------------------------------------------------
+   15. Saved products / empty states
+   -------------------------------------------------------------------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   16. Buttons and form controls
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--text-support);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-accent-red);
+  color: #fff;
+  border-color: var(--color-accent-red);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-red-dark);
+  border-color: var(--color-accent-red-dark);
+}
+
+.btn-secondary {
+  background: var(--color-card);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-secondary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  height: 32px;
+  padding: 0 var(--space-3);
+}
+
+.btn-ghost:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  transform: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+input:disabled,
+select:disabled {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   17. Status region and utility classes
+   -------------------------------------------------------------------------- */
+.app-status {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-charcoal);
+  color: #fff;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-support);
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+  max-width: 90vw;
+}
+
+.app-status:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   18. Responsive breakpoints
+   -------------------------------------------------------------------------- */
+
+/* ~1440px and above: the default rules already target this width via
+   --content-max-width, so no override is needed here. */
+
+/* Tablet, ~1024px */
+@media (max-width: 1024px) {
+  .content {
+    padding: var(--space-5);
+  }
+
+  .market-metrics,
+  .stat-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric {
+    border-right: none;
+    padding-right: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .metric:nth-child(2n) {
+    border-right: none;
+  }
+
+  .discover-layout {
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-4);
+  }
+
+  .comparison-workspace {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gem-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small tablet / large phone, ~768px */
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    width: 100%;
+    flex: 0 0 auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .app-shell {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .sidebar-nav {
+    overflow-x: auto;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: var(--space-2);
+  }
+
+  .nav-link {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .nav-link.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--color-accent-red);
+  }
+
+  .topbar {
+    padding: 0 var(--space-4);
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--topbar-height);
+    gap: var(--space-3);
+  }
+
+  .global-search {
+    max-width: none;
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .discover-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-panel {
+    position: static;
+  }
+
+  .market-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .comparison-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-table-wrap {
+    overflow-x: auto;
+  }
+
+  .gem-card {
+    flex-direction: column;
+  }
+
+  .gem-card .product-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Mobile, ~390px */
+@media (max-width: 480px) {
+  .content {
+    padding: var(--space-4);
+  }
+
+  .view-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .market-metrics,
+  .stat-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-3);
+  }
+
+  .metric:nth-child(even) {
+    border-right: none;
+  }
+
+  .metric:last-child {
+    border-bottom: none;
+  }
+
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .results-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sort-control {
+    width: 100%;
+  }
+
+  .sort-control .field-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .price-chart-svg text {
+    font-size: 22px;
+  }
+
+  .price-chart-svg {
+    overflow: visible;
+  }
+
+  .current-price-value {
+    font-size: 2rem;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: var(--space-2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. State and dynamic-element fixes
+   -------------------------------------------------------------------------- */
+/* Component display values (.view, .btn) otherwise override the hidden
+   attribute, so !important is deliberate here. */
+[hidden] {
+  display: none !important;
+}
+
+/* Select injected into an empty comparison slot by app.js */
+.compare-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Product photography sits on white */
+.product-image {
+  background: #fff;
+}
